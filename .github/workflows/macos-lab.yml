@@ -200,7 +200,11 @@ jobs:
         run: |
           set -x
           # Homebrew dropped x86_64 Sonoma bottles in Sep 2026; pin core to a commit that still ships them.
+          brew --version
           CORE_TAP="$(brew --repository)/Library/Taps/homebrew/homebrew-core"
+          mkdir -p "$CORE_TAP"
+          git -C "$CORE_TAP" init -q
+          git -C "$CORE_TAP" remote add origin https://github.com/Homebrew/homebrew-core.git || true
           git -C "$CORE_TAP" fetch --depth 1 origin f0bc74844241094dd6d6bbe8c996c3cbd6d34fc1
           git -C "$CORE_TAP" checkout --detach FETCH_HEAD
           HOMEBREW_NO_INSTALL_FROM_API=1 HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_INSTALL_UPGRADE=1 brew install dtc llvm lld cmake mtools ninja bison pkgconf unifdef openssl@3 zstd blacktop/tap/ipsw glslang
