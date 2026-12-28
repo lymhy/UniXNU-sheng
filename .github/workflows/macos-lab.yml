@@ -51,7 +51,7 @@ jobs:
 
   images:
     if: ${{ !inputs.export_build_inputs }}
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 360
     env:
       UNIXNU_IPSW_JOBS: 16
@@ -196,7 +196,7 @@ jobs:
             device/.cache/firmware
 
       - name: Install build tools
-        timeout-minutes: 25
+        timeout-minutes: 40
         run: |
           set -x
           HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install dtc llvm lld cmake mtools ninja bison pkgconf unifdef openssl@3 zstd blacktop/tap/ipsw glslang
